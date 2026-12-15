@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>waggle.ai · Neel Gonugunta</title>
+  <meta name="description" content="waggle.ai: AI agents that keep long-distance friends in each other's lives. Built at Cal Hacks 13.0.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='22' fill='%23f5b82e'/><g stroke='%23f5b82e' stroke-width='7' stroke-linecap='round'><path d='M50 6v12M50 82v12M6 50h12M82 50h12M19 19l8 8M73 73l8 8M19 81l8-8M73 27l8-8'/></g></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="dot"></span>neel.g</a>
+    <nav>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="study">
+    <a class="back" href="index.html#projects">← All projects</a>
+
+    <header class="study-head">
+      <p class="kicker mono">// case study · Cal Hacks 13.0 · Oct 2026</p>
+      <h1>waggle.ai 🐝</h1>
+      <p class="lede">After graduation, friend group chats go quiet. Waggle gives every friend an AI agent that shares their wins and turns "we should catch up" into an actual plan, while sharing only what each person allows.</p>
+      <p class="byline">With Varini Kadakia ·
+        <a href="https://devpost.com/software/waggle-ai" target="_blank" rel="noopener">Devpost ↗</a> ·
+        <a href="https://calhacks-alpha.vercel.app/" target="_blank" rel="noopener">Live app ↗</a> ·
+        <a href="https://github.com/cal-hacks/calhacks" target="_blank" rel="noopener">Code ↗</a></p>
+    </header>
+
+    <dl class="kpis">
+      <div><dt>1 + N</dt><dd>agents: one per friend, plus a coordinator that negotiates between them</dd></div>
+      <div><dt>3</dt><dd>privacy levels for every data source: share wins, planning only, or off</dd></div>
+      <div><dt>&lt; 30 s</dt><dd>from "let's catch up" to a plan with real, web-searched ideas</dd></div>
+    </dl>
+
+    <figure class="media wide">
+      <div class="embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/ZbO11pelaZA" title="waggle.ai demo video" loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <figcaption>Our Cal Hacks demo video.</figcaption>
+    </figure>
+
+    <section>
+      <h2><span class="mono num">01</span> The idea</h2>
+      <p>Our friend group scattered across San Francisco, Austin, Seattle and New York, and the group chat went quiet within months. Nobody stopped caring; keeping up just took effort. Big wins went unmentioned, and "we should catch up!" became a running joke, because nobody ever found a time across four time zones.</p>
+      <p>The name comes from the honeybee <strong>waggle dance</strong>, the hive's own group chat. A bee that finds something good dances to point the others toward it. In Waggle, your agent dances for you: it shares your wins and points your friends to a time and place to meet.</p>
+    </section>
+
+    <section>
+      <h2><span class="mono num">02</span> Watch the agents talk</h2>
+      <p>The demo's centerpiece was a live <strong>Agent Network</strong> screen we built to put on a projector. It shows every message between the coordinator and each friend's agent as it happens, including a 🔒 note of what each agent <em>kept private</em>. It didn't make it into our Devpost, so here it is, replaying the demo script: Maya hits her running goal, then Riley says "we should all catch up this weekend!"</p>
+      <figure class="media wide">
+        <div class="embed network">
+          <iframe src="waggle-network/" title="Waggle Agent Network replay" loading="lazy"></iframe>
+        </div>
+        <a class="net-still" href="waggle-network/" target="_blank" rel="noopener">
+          <img src="media/waggle-network-still.jpg" alt="Waggle Agent Network: the coordinator and five friends' agents, with a live activity feed" width="800" height="499" loading="lazy">
+          <span class="play">▶ Tap to watch the replay</span>
+        </a>
+        <figcaption>The original React component, fed a scripted timeline in place of the live SpacetimeDB connection. The event text is the same wording our agents emitted. <a href="waggle-network/" target="_blank" rel="noopener">Open full screen ↗</a></figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2><span class="mono num">03</span> What it does</h2>
+      <ul class="bullets">
+        <li><strong>Wins get shared without anyone remembering to post.</strong> Hit a goal, like a fourth run of the week, and your agent decides it's worth sharing and writes the post. Friends react in real time, with confetti on everyone's screen.</li>
+        <li><strong>"Let's catch up" turns into plans.</strong> A coordinator agent asks each friend's agent for their week. It finds times everyone is free, works around someone's exam week, and notices when two friends live close enough to meet. Claude then web-searches for specific ideas, friends vote, and the plan locks in.</li>
+        <li><strong>Privacy is built into how the agents work.</strong> Calendar, Canvas, photos and Screen Time each get <em>Share wins</em>, <em>Planning only</em> or <em>Off</em>. Agents exchange only free/busy times, never event titles or deadline names.</li>
+      </ul>
+      <div class="phones">
+        <figure><img src="media/waggle-plan-vote.jpg" alt="Group chat with a plan from the agents: three time options to vote on" loading="lazy"><figcaption>Agents propose times, friends vote</figcaption></figure>
+        <figure><img src="media/waggle-goal-met.jpg" alt="Confetti celebration after a goal is met" loading="lazy"><figcaption>Goal met 🎉</figcaption></figure>
+        <figure><img src="media/waggle-wins-posted.jpg" alt="Chat showing real-time updates about friends' goals" loading="lazy"><figcaption>Wins posted for you</figcaption></figure>
+        <figure><img src="media/waggle-privacy.jpg" alt="Settings screen for connections and privacy levels" loading="lazy"><figcaption>Per-source privacy</figcaption></figure>
+        <figure><img src="media/waggle-calendar.jpg" alt="Sign-up step asking permission to connect Google Calendar" loading="lazy"><figcaption>Connect only what you choose</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="mono num">04</span> How we built it</h2>
+      <ul class="bullets">
+        <li><strong>SpacetimeDB is the backbone.</strong> Friends, chats, goals, plans and votes live in one TypeScript module that syncs to every client live. Privacy rules are enforced in the database itself: private tables, per-viewer views, and agent-only actions.</li>
+        <li><strong>Fetch.ai uAgents:</strong> one agent per friend plus a coordinator, which also speaks the Agent Chat Protocol, so it's reachable on ASI:One.</li>
+        <li><strong>Claude does the thinking.</strong> Opus with web search proposes timely ideas from the chat, the date and where people live. It also decides whether a moment is worth sharing and writes the post. Haiku voices the demo characters.</li>
+        <li><strong>A FastAPI service</strong> handles Google Calendar sign-in, Canvas deadlines, photo locations and Screen Time, plus OpenStreetMap geocoding for the "you two live close" check.</li>
+        <li><strong>Two clients:</strong> a React + Vite web app and an Expo / React Native iPhone app with native calendar, photo and Screen Time access.</li>
+      </ul>
+      <ul class="stack mono">
+        <li>SpacetimeDB</li><li>TypeScript</li><li>Fetch.ai uAgents</li><li>Claude</li><li>Python · FastAPI</li><li>React</li><li>Expo</li><li>Render · Vercel</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="mono num">05</span> My part</h2>
+      <p>Varini designed the UI, shaped the idea with me, and helped integrate the connected apps like Google Calendar and Canvas. I built the rest: the agents and coordinator, the SpacetimeDB module and its privacy rules, the agent service, and the Agent Network screen.</p>
+    </section>
+
+    <section>
+      <h2><span class="mono num">06</span> What was hard</h2>
+      <ul class="bullets">
+        <li><strong>Making privacy real, not just a setting.</strong> "We only share what you allow" is easy to promise. We moved every rule into the database: consent checks before data is stored, and per-viewer views.</li>
+        <li><strong>Agents that feel alive.</strong> The first planner only ever suggested "video call at 6 PM". Getting specific ideas meant combining web search, geocoding, chat context and free/busy times, all within a 30-second limit.</li>
+        <li><strong>A celebration bug that spammed every chat.</strong> Logging in synced goals that were already done, and the agents celebrated all of them. Now they only celebrate goals they actually saw go from in progress to done.</li>
+      </ul>
+    </section>
+
+    <section class="ethics">
+      <h2><span class="mono num">07</span> What I learned</h2>
+      <p>Agents are most useful when they handle the logistics <em>between</em> people, not when they replace the people. And showing the agents' work (who asked whom, what was shared, what stayed private) builds more trust than any privacy policy. Like a waggle dance, the signal only helps if the hive can read it.</p>
+    </section>
+
+    <div class="cta">
+      <a class="btn primary" href="index.html#projects">← Back to projects</a>
+      <a class="btn ghost" href="https://devpost.com/software/waggle-ai" target="_blank" rel="noopener">Devpost ↗</a>
+    </div>
+  </main>
+
+  <footer>
+    <span class="mono">☀ powered by sunshine &amp; Python</span>
+    <span>© 2026 Neel Gonugunta</span>
+  </footer>
+  <script>
+    // Lay the replay out at 1280×800, like the projector, then shrink it to the embed's width.
+    (() => {
+      const box = document.querySelector('.embed.network');
+      const wide = matchMedia('(min-width: 1000px)');
+      const fit = () => {
+        box.classList.toggle('scaled', wide.matches);
+        box.style.setProperty('--k', (box.clientWidth / 1280).toFixed(4));
+      };
+      new ResizeObserver(fit).observe(box);
+      wide.addEventListener('change', fit);
+      fit();
+    })();
+  </script>
+  <script src="fun.js" defer></script>
+</body>
+</html>

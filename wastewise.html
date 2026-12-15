@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WasteWise · Neel Gonugunta</title>
+  <meta name="description" content="WasteWise: a screening tool that ranks where food loss is most likely to be severe, built on the UN Food Loss and Waste Database.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='22' fill='%23f5b82e'/><g stroke='%23f5b82e' stroke-width='7' stroke-linecap='round'><path d='M50 6v12M50 82v12M6 50h12M82 50h12M19 19l8 8M73 73l8 8M19 81l8-8M73 27l8-8'/></g></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="dot"></span>neel.g</a>
+    <nav>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="study">
+    <a class="back" href="index.html#projects">← All projects</a>
+
+    <header class="study-head">
+      <p class="kicker mono">// case study · independent research · 2026</p>
+      <h1>WasteWise 🌾</h1>
+      <p class="lede">Food is lost at every step from farm to market, but the budgets for measuring it are small. WasteWise ranks country × commodity × supply-chain-stage combinations by how likely they are to carry severe loss, so limited effort goes where it's most likely to matter.</p>
+      <p class="byline">
+        <a href="https://flwscreener.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a> ·
+        <a href="https://github.com/NeelG18/WasteWiseApp" target="_blank" rel="noopener">App code ↗</a> ·
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7447018" target="_blank" rel="noopener">Preprint (SSRN) ↗</a> ·
+        <a href="https://github.com/NeelG18/FLW-Modeling" target="_blank" rel="noopener">Analysis code ↗</a></p>
+    </header>
+
+    <dl class="kpis">
+      <div><dt>8.3×</dt><dd>as many severe losses in the model's top 5% as in a random pick of the same size</dd></div>
+      <div><dt>41.5%</dt><dd>of all severe losses in held-out data land in that top 5%</dd></div>
+      <div><dt>2.51 <small>vs 3.69</small></dt><dd>mean absolute error on country–commodity pairs never seen before, vs. a last-value baseline</dd></div>
+    </dl>
+
+    <figure class="media wide">
+      <a href="https://flwscreener.streamlit.app/" target="_blank" rel="noopener"><img src="media/wastewise-chain.jpg" alt="WasteWise app ranking six supply chain stages for sorghum in Ethiopia, three measured and three with no record" loading="lazy"></a>
+      <figcaption>The live app: for sorghum in Ethiopia, which of six supply-chain stages to look at first. Three stages have no recorded value, which is exactly where a ranking model helps most.</figcaption>
+    </figure>
+
+    <section>
+      <h2><span class="mono num">01</span> The question</h2>
+      <p>The UN Food and Agriculture Organization's <strong>Food Loss and Waste Database</strong> holds tens of thousands of loss measurements. It is also patchy: many country, commodity and stage combinations have never been measured at all. Can machine learning fill those gaps well enough to tell people where to look?</p>
+      <div class="data-facts">
+        <div><b>26,970</b><span>records</span></div>
+        <div><b>159</b><span>countries</span></div>
+        <div><b>203</b><span>commodities</span></div>
+        <div><b>20</b><span>supply-chain stages</span></div>
+        <div><b>2000–24</b><span>years</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="mono num">02</span> Validating it honestly</h2>
+      <p>A random split would leak the future into training, and put repeated measurements of the same combination on both sides of the split. So I compared <strong>eight models</strong> (linear, ridge, polynomial ridge, k-nearest neighbours, SVR, decision tree, random forest and a neural network) under two validation schemes that respect how the data is structured:</p>
+      <ul class="bullets">
+        <li><strong>Walk-forward in time:</strong> train on every year up to a cutoff, then test on the years after it.</li>
+        <li><strong>Grouped:</strong> hold out whole country × commodity pairs (1,437 of them), so the model is tested on combinations it has never seen.</li>
+      </ul>
+      <figure class="media wide">
+        <img src="media/wastewise-validation.png" alt="Diagram of walk-forward validation with cutoffs 2016 to 2020, and five-fold grouped validation holding out country-commodity pairs" loading="lazy">
+      </figure>
+      <p>Every model was scored against two deliberately naive baselines: <em>repeat each group's last recorded value</em>, and a per-group linear trend. A model that can't beat these isn't adding anything.</p>
+    </section>
+
+    <section>
+      <h2><span class="mono num">03</span> The finding: rank, don't estimate</h2>
+      <p>The honest result is mixed, and the tool is designed around it. <strong>No model consistently beat the last-value baseline on absolute error</strong>, and all of them understate severe losses. Where observed loss is above 20%, the random forest predicts 13.2% on average against a true mean of 29.6%.</p>
+      <figure class="media wide">
+        <img src="media/wastewise-pred-vs-actual.png" alt="Scatter of predicted vs actual loss percentage with points falling below the diagonal at high losses, and a residual plot" loading="lazy">
+        <figcaption>Predicted vs. actual loss: good near the bulk of the data, and systematically low for the most severe losses.</figcaption>
+      </figure>
+      <p>But <strong>ordering</strong> is a different story. At a 10% severity threshold, the random forest's average precision is 0.434 against the baseline's 0.333, and it held that lead at every cutoff tested. In the top 5–15% of the ranking, which is the part a planner would actually act on, it finds noticeably more severe-loss records than the baseline.</p>
+      <figure class="media wide">
+        <img src="media/wastewise-targeting.png" alt="Three panels: precision, recall of severe records, and lift over random versus the top k percent of the ranking inspected, random forest above the persistence baseline between 2 and 20 percent" loading="lazy">
+        <figcaption>Targeting curves: inspect the top <i>k</i>% of the ranking. The random forest pulls ahead of the baseline between roughly the top 2% and 20%.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2><span class="mono num">04</span> Turning it into a tool</h2>
+      <p>WasteWise is a Streamlit app built to match that finding. It shows a <strong>priority order, not forecasts</strong>, and says so in a banner at the top. It has two ways in:</p>
+      <ul class="bullets">
+        <li><strong>Screen one supply chain:</strong> pick a country and commodity to rank every stage, with measured and never-recorded stages labeled side by side.</li>
+        <li><strong>Screen a country:</strong> rank every commodity × stage combination in a country. Ethiopia, for example, has 336 combinations, 30 of them at or above the severity threshold.</li>
+      </ul>
+      <figure class="media wide">
+        <img src="media/wastewise-country.jpg" alt="WasteWise country screen listing Ethiopia's top-ranked commodity and stage combinations, mostly with no prior record" loading="lazy">
+      </figure>
+      <ul class="stack mono">
+        <li>Python</li><li>scikit-learn</li><li>pandas</li><li>Streamlit</li><li>matplotlib</li><li>UN FAO data</li>
+      </ul>
+      <p>The app is also clear about where it adds little. Where a stage already has a recorded value, repeating that value finds the worst stage about as often as the model does (78.5% vs. 79.6%). The model earns its keep on the gaps.</p>
+    </section>
+
+    <section class="ethics">
+      <h2><span class="mono num">05</span> What I learned</h2>
+      <p>The most useful result was the one I didn't expect: the models were not better estimators than a simple baseline. Rather than chase a headline number, I asked what the model <em>was</em> reliably good at, which is ranking, and built the tool around exactly that, with its limits stated on screen.</p>
+    </section>
+
+    <div class="cta">
+      <a class="btn primary" href="https://flwscreener.streamlit.app/" target="_blank" rel="noopener">Try the app ↗</a>
+      <a class="btn ghost" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7447018" target="_blank" rel="noopener">Read the preprint ↗</a>
+      <a class="btn ghost" href="index.html#projects">← Back to projects</a>
+    </div>
+  </main>
+
+  <footer>
+    <span class="mono">☀ powered by sunshine &amp; Python</span>
+    <span>© 2026 Neel Gonugunta</span>
+  </footer>
+  <script src="fun.js" defer></script>
+</body>
+</html>

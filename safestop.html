@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeStop · Neel Gonugunta</title>
+  <meta name="description" content="SafeStop: a privacy-conscious ultrasonic sensor that measures whether cyclists stop at Stanford stop signs.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='22' fill='%23f5b82e'/><g stroke='%23f5b82e' stroke-width='7' stroke-linecap='round'><path d='M50 6v12M50 82v12M6 50h12M82 50h12M19 19l8 8M73 73l8 8M19 81l8-8M73 27l8-8'/></g></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="dot"></span>neel.g</a>
+    <nav>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="study">
+    <a class="back" href="index.html#projects">← All projects</a>
+
+    <header class="study-head">
+      <p class="kicker mono">// case study · Stanford CEE 54N · fall 2026</p>
+      <h1>SafeStop</h1>
+      <p class="lede">Do cyclists come to a full stop at Stanford stop signs, and can a cheap ultrasonic sensor measure that without recording anyone's identity?</p>
+      <p class="byline">With Maple Serngadichaivit · <a href="https://github.com/NeelG18/SafeStop" target="_blank" rel="noopener">Code, data &amp; hardware on GitHub ↗</a></p>
+    </header>
+
+    <dl class="kpis">
+      <div><dt>13 of 14</dt><dd>cyclists in the test videos rolled through the stop sign</dd></div>
+      <div><dt>100%</dt><dd>precision: every pass it detected was classified correctly</dd></div>
+      <div><dt>36%</dt><dd>recall: it detected 5 of 14 bikes, so the sensor setup is the bottleneck</dd></div>
+    </dl>
+
+    <figure class="media wide">
+      <video controls preload="none" playsinline poster="media/safestop-poster.jpg">
+        <source src="media/safestop-stop.mp4" type="video/mp4">
+      </video>
+      <figcaption>Our replay tool on a staged test run. Curb footage plays next to the live sensor trace. Two quick passes come up <em>no stop</em>, and the final pass, held flat within 1.5 cm, is called <em>stopped</em>.</figcaption>
+    </figure>
+
+    <section>
+      <h2><span class="mono num">01</span> Why</h2>
+      <p>Many cyclists on campus roll through stop signs at intersections shared with pedestrians, cars and the Marguerite shuttle, often without helmets. Planners need numbers to decide which intersections deserve attention. But standing at a corner counting cyclists is tedious, misses inconvenient hours, and changes behavior when people know they're being watched. Cameras raise their own privacy concerns.</p>
+      <p>We wanted a low-cost, unattended sensor that counts stops <strong>without identifying anyone</strong>. It is meant to inform signage and street design, not enforcement.</p>
+    </section>
+
+    <section>
+      <h2><span class="mono num">02</span> The build</h2>
+      <div class="two">
+        <figure class="media">
+          <img src="media/safestop-setup.jpg" alt="Arduino and ultrasonic sensor taped to a roll of masking tape on the curb, facing the bike lane" loading="lazy">
+          <figcaption>The rig: an HC-SR04 on the curb, 6 in above the road and aimed across the bike lane.</figcaption>
+        </figure>
+        <div>
+          <ul class="bullets">
+            <li><strong>Sensor:</strong> an HC-SR04 ultrasonic sensor wired to an Arduino Uno, sampling at 20 Hz. At 40 Hz, late echoes produced phantom readings.</li>
+            <li><strong>Placement:</strong> as low as possible on the curb. Mounting it on the pole meant the 15° beam hit the ground, and mounting it higher missed the bike wheels.</li>
+            <li><strong>Range:</strong> capped at 2 m, about the width of the bike lane.</li>
+            <li><strong>Recorder:</strong> a Python logger keeps full-rate data from 0.5 s before to 0.5 s after each detection and 1 reading/s otherwise, so long sessions stay small.</li>
+          </ul>
+          <figure class="media">
+            <img src="media/safestop-wiring.png" alt="Wiring diagram: HC-SR04 to Arduino Uno pins 9 and 10, USB to a laptop running the recorder" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="mono num">03</span> The detector</h2>
+      <p>We built a rule-based detector in Python with Claude Code. For each training file, we recorded the detector's verdict <em>before</em> comparing it with our own labels from the video, then logged every rule change.</p>
+      <ol class="bullets">
+        <li><strong>Ignore fixed background:</strong> anything sitting at one distance for 15 s or more is debris or a parked object, not a rider.</li>
+        <li><strong>Group readings into passes:</strong> join echo fragments, and drop stray echoes, anything within 15 cm of the sensor, and anything beyond the lane.</li>
+        <li><strong>Classify each pass:</strong> it's a <em>verified stop</em> if it stays flat within 1.5 cm for more than 0.5 s, and a <em>probable stop</em> if it's in view at least 2.5 s with less than 25 cm of spread. Otherwise it's <em>no stop</em>.</li>
+      </ol>
+      <figure class="media wide">
+        <img src="media/safestop-readings.png" alt="Three panels of raw distance readings: a bike that stopped, flat for 0.8 s; a bike that didn't stop, in view 0.6 s; and a bike the sensor missed, with only one echo" loading="lazy">
+        <figcaption>What the sensor sees: a verified stop, a roll-through, and a bike the sensor missed.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2><span class="mono num">04</span> Honest testing</h2>
+      <p>The detector went through three versions. Before testing, we froze version 3 (hash-locked) and ran it <strong>once</strong> on six recordings it had never seen, writing predictions down before we looked at the labels. We also compared it against the simplest possible baseline: call it a stop if something is in view for at least 3.6 s.</p>
+      <figure class="media wide">
+        <img src="media/safestop-confusion.png" alt="Confusion matrices for the v3 detector and the baseline on 18 labelled road users: identical results, 1 correct stop, 4 correct no-stops, 9 missed bikes, 4 non-bikes ignored" loading="lazy">
+        <figcaption>Held-out test results. The detector and the 3.6 s baseline tie: no false alarms, but 9 bikes went undetected.</figcaption>
+      </figure>
+      <p>We also checked the result against other approaches. A second AI agent given the raw data with no context found 4 more real bikes but added 3 false alarms, and it judged stops the same way ours did. A 5-minute recording of an empty road produced zero false passes once our rules were applied.</p>
+    </section>
+
+    <section>
+      <h2><span class="mono num">05</span> What we learned</h2>
+      <ul class="bullets">
+        <li><strong>The analysis works, and the hardware is the limit.</strong> Every detected pass was classified correctly, but the curb-mounted sensor only caught about a third of the bikes. Sound may pass through spokes or under the frame.</li>
+        <li><strong>Missed bikes skew the estimate.</strong> All the missed bikes were non-stoppers, so the measured 80% non-stop rate understates the true 93%.</li>
+        <li><strong>Site geometry matters.</strong> A curved bike lane at one site broke our 2 m assumption, and scooters were too thin and fast to register.</li>
+        <li><strong>Is it justified yet? Not quite.</strong> A human count is still more accurate. Next steps are better mounting, a second sensor, longer sessions, and eventually a campus-wide heat map of stop-sign compliance.</li>
+      </ul>
+    </section>
+
+    <section class="ethics">
+      <h2><span class="mono num">06</span> Privacy by design</h2>
+      <p>The sensor records only distances. For ground truth, we angled the camera so it caught only wheels and the bottom of bikes, with no faces or license plates. We then reduced the footage to a spreadsheet of events so the videos could be deleted. The only video on this page is a staged run with our own bike.</p>
+    </section>
+
+    <div class="cta">
+      <a class="btn primary" href="index.html#projects">← Back to projects</a>
+      <a class="btn ghost" href="https://github.com/NeelG18/SafeStop" target="_blank" rel="noopener">View the code ↗</a>
+    </div>
+  </main>
+
+  <footer>
+    <span class="mono">☀ powered by sunshine &amp; Python</span>
+    <span>© 2026 Neel Gonugunta</span>
+  </footer>
+  <script src="fun.js" defer></script>
+</body>
+</html>

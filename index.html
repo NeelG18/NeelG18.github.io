@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neel Gonugunta · Projects</title>
+  <meta name="description" content="Projects by Neel Gonugunta: sustainability data, sensing and AI agents.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='22' fill='%23f5b82e'/><g stroke='%23f5b82e' stroke-width='7' stroke-linecap='round'><path d='M50 6v12M50 82v12M6 50h12M82 50h12M19 19l8 8M73 73l8 8M19 81l8-8M73 27l8-8'/></g></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Hide the name before first paint when the signing animation is going to play.
+    try {
+      if (!location.hash && !sessionStorage.getItem('signed') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-sign');
+        setTimeout(function () { document.documentElement.classList.remove('js-sign'); }, 7000);
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><span class="dot"></span>neel.g</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="kicker mono">// stanford '30 · energy science &amp; engineering</p>
+        <h1>Hi, I'm <span class="sunlit" title="Click to replay the signature">Neel<svg class="swash" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="swashg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef8f2b"/><stop offset=".6" stop-color="#f5b82e"/><stop offset="1" stop-color="#7cc77a"/></linearGradient></defs><path pathLength="1" d="M98 3C72 11 34 12 3 7"/></svg></span>.<br>I'm building for a brighter planet.</h1>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See my work</a>
+          <a class="btn ghost" href="https://github.com/NeelG18" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="sun-wrap">
+      <button class="sun-btn" type="button" aria-label="Click the sun to charge its solar panel">
+      <svg class="sun" viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <radialGradient id="core" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#fff3c4"/>
+            <stop offset="55%" stop-color="#f7c948"/>
+            <stop offset="100%" stop-color="#ef8f2b"/>
+          </radialGradient>
+          <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7cc77a"/>
+            <stop offset="100%" stop-color="#2f7d5b"/>
+          </linearGradient>
+          <linearGradient id="beamg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#fff3c4" stop-opacity=".95"/>
+            <stop offset="100%" stop-color="#fff3c4" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g class="beam"><path d="M200 200 L400 145 L400 255 Z" fill="url(#beamg)"/></g>
+        <g class="rays">
+          <g stroke="#f5b82e" stroke-width="6" stroke-linecap="round">
+            <line x1="200" y1="20" x2="200" y2="60"/><line x1="200" y1="340" x2="200" y2="380"/>
+            <line x1="20" y1="200" x2="60" y2="200"/><line x1="340" y1="200" x2="380" y2="200"/>
+            <line x1="73" y1="73" x2="101" y2="101"/><line x1="299" y1="299" x2="327" y2="327"/>
+            <line x1="73" y1="327" x2="101" y2="299"/><line x1="299" y1="101" x2="327" y2="73"/>
+          </g>
+          <g stroke="#f7d978" stroke-width="3" stroke-linecap="round" opacity=".8">
+            <line x1="131" y1="34" x2="140" y2="56"/><line x1="269" y1="34" x2="260" y2="56"/>
+            <line x1="366" y1="131" x2="344" y2="140"/><line x1="366" y1="269" x2="344" y2="260"/>
+            <line x1="131" y1="366" x2="140" y2="344"/><line x1="269" y1="366" x2="260" y2="344"/>
+            <line x1="34" y1="131" x2="56" y2="140"/><line x1="34" y1="269" x2="56" y2="260"/>
+          </g>
+        </g>
+        <circle cx="200" cy="200" r="110" fill="url(#core)"/>
+        <!-- solar panel grid over the lower half of the sun -->
+        <clipPath id="sunclip"><circle cx="200" cy="200" r="110"/></clipPath>
+        <g class="panel" clip-path="url(#sunclip)" stroke="#1f4d3a" stroke-opacity=".25" stroke-width="2" fill="none">
+          <path d="M90 230 H310 M90 260 H310 M90 290 H310"/>
+          <path d="M140 210 L125 320 M180 210 L175 320 M220 210 L225 320 M260 210 L275 320"/>
+        </g>
+        <path class="leafy" d="M150 300 C150 250 200 235 235 245 C228 285 195 310 150 300 Z" fill="url(#leaf)"/>
+        <path class="vein" d="M152 298 C180 280 205 265 232 248" stroke="#eaf6df" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      </button>
+      <p class="charge mono" aria-live="polite">psst, click the sun</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2><span class="mono num">01</span> Projects</h2>
+
+      <div class="grid">
+        <article class="card">
+          <a class="thumb thumb-phone" href="waggle.html" aria-label="waggle.ai case study">
+            <img src="media/waggle-plan-vote.jpg" alt="waggle.ai group chat with a plan proposed by the agents" loading="lazy">
+          </a>
+          <div class="card-top">
+            <span class="tag sun-tag">Hackathon · Cal Hacks 13.0</span>
+            <span class="glyph" aria-hidden="true">🐝</span>
+          </div>
+          <h3>waggle.ai</h3>
+          <p>Agents that keep long-distance friends in each other's lives. Each friend's AI agent notices wins (a first 10K, a new place) and posts them to the group chat as conversation starters. Say "we should catch up" and a coordinator agent finds a time across everyone's calendars and time zones, then puts it to a vote.</p>
+          <p class="note">Privacy built in: raw health, location and calendar data stay in private tables, and agents only share what each person opts into.</p>
+          <ul class="stack mono">
+            <li>React</li><li>Expo</li><li>SpacetimeDB</li><li>Claude</li><li>Fetch.ai</li><li>Python</li>
+          </ul>
+          <div class="links">
+            <a href="waggle.html">Case study →</a>
+            <a href="https://devpost.com/software/waggle-ai" target="_blank" rel="noopener">Devpost ↗</a>
+            <a href="https://github.com/cal-hacks/calhacks" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="thumb" href="wastewise.html" aria-label="WasteWise case study">
+            <img src="media/wastewise-chain.jpg" alt="WasteWise app ranking supply chain stages for sorghum in Ethiopia" loading="lazy">
+          </a>
+          <div class="card-top">
+            <span class="tag leaf-tag">Sustainability · ML</span>
+            <span class="glyph" aria-hidden="true">🌾</span>
+          </div>
+          <h3>WasteWise</h3>
+          <p>A screening tool for food loss and waste. It ranks country × commodity × supply-chain-stage combinations by how likely they are to carry severe loss, using the UN Food Loss and Waste Database.</p>
+          <div class="stat">
+            <span class="big">8.3×</span>
+            <span>The top-ranked 5% of held-out records hold 41.5% of all severe losses, 8.3× the rate of a random pick.</span>
+          </div>
+          <ul class="stack mono">
+            <li>Python</li><li>scikit-learn</li><li>Streamlit</li><li>UN FAO data</li>
+          </ul>
+          <div class="links">
+            <a href="wastewise.html">Case study →</a>
+            <a href="https://flwscreener.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a>
+            <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7447018" target="_blank" rel="noopener">Preprint ↗</a>
+            <a href="https://github.com/NeelG18/FLW-Modeling" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="thumb" href="safestop.html" aria-label="SafeStop case study">
+            <img src="media/safestop-poster.jpg" alt="Replay tool showing curb camera footage beside the sensor's distance trace, with the verdict STOPPED" loading="lazy">
+          </a>
+          <div class="card-top">
+            <span class="tag sky-tag">Sensing · Stanford CEE 54N</span>
+            <span class="glyph" aria-hidden="true">🛑</span>
+          </div>
+          <h3>SafeStop</h3>
+          <p>Do cyclists actually stop at campus stop signs? We put a $5 ultrasonic sensor on the curb to find out without cameras, so no one is identified. A rule-based detector reads the distance trace and calls each pass a stop or a roll-through.</p>
+          <div class="stat">
+            <span class="big">100%</span>
+            <span>precision on held-out trials: every bike it detected was classified correctly. Detection (5 of 14 bikes) is the bottleneck.</span>
+          </div>
+          <ul class="stack mono">
+            <li>Arduino</li><li>HC-SR04</li><li>Python</li><li>Claude Code</li>
+          </ul>
+          <div class="links">
+            <a href="safestop.html">Case study →</a>
+            <a href="https://github.com/NeelG18/SafeStop" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <img class="avatar" src="media/neel.jpg" alt="Neel Gonugunta" width="140" height="140">
+      <h2><span class="mono num">02</span> Get in touch</h2>
+      <p>You made it to nightfall. Got a bright idea? Let's build it.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:ngonugun@stanford.edu">Email</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/neel-gonugunta/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn ghost" href="https://github.com/NeelG18" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="mono">☀ powered by sunshine &amp; Python</span>
+    <span>© <span id="yr">2026</span> Neel Gonugunta</span>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+  <script src="fun.js" defer></script>
+</body>
+</html>

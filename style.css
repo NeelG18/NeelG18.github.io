@@ -383,3 +383,10 @@ html.bloom .vine .flower.on { filter: drop-shadow(0 0 4px rgba(255, 220, 120, .9
 /* room around the script glyphs so the gradient (clipped to the padding box) never cuts a stroke */
 .hero .sunlit { padding: .2em .22em .16em .1em; margin: -.2em -.14em -.16em -.06em; }
 .hero .swash { bottom: -.04em; left: 8%; width: 82%; }
+
+/* full name under "Get in touch" */
+.contact h2 { margin-bottom: 6px; }
+.contact .contact-name { margin: 0 0 14px; font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; font-weight: 500; color: #f7d978; letter-spacing: .01em; }
+
+/* keep anchor jumps clear of the sticky nav */
+section[id] { scroll-margin-top: 80px; }
